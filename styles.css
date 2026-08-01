@@ -147,3 +147,88 @@ h1 {
     background: rgba(255, 255, 255, 0.2);
     transform: scale(1.05);
 }
+
+/* Pirate Ships Animation */
+.ocean {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.ship {
+    position: absolute;
+    bottom: 10%;
+    width: 150px;
+    height: 150px;
+    color: rgba(255, 255, 255, 0.05);
+    animation: sail linear infinite;
+    will-change: transform;
+}
+
+.ship svg {
+    width: 100%;
+    height: 100%;
+    animation: bob 4s ease-in-out infinite;
+    will-change: transform;
+}
+
+.ship1 {
+    width: 250px;
+    height: 250px;
+    bottom: 5%;
+    color: rgba(255, 255, 255, 0.4);
+    animation-duration: 45s;
+    animation-delay: -10s;
+}
+.ship1 svg {
+    animation-duration: 6s;
+}
+
+.ship2 {
+    width: 150px;
+    height: 150px;
+    bottom: 25%;
+    color: rgba(255, 255, 255, 0.25);
+    animation-duration: 60s;
+    animation-delay: -30s;
+}
+.ship2 svg {
+    animation-duration: 4s;
+    animation-delay: -2s;
+}
+
+.ship3 {
+    width: 80px;
+    height: 80px;
+    bottom: 45%;
+    color: rgba(255, 255, 255, 0.15);
+    animation-duration: 80s;
+    animation-delay: -60s;
+}
+.ship3 svg {
+    animation-duration: 5s;
+    animation-delay: -1s;
+}
+
+@keyframes sail {
+    0% {
+        transform: translateX(-300px);
+    }
+    100% {
+        transform: translateX(calc(100vw + 300px));
+    }
+}
+
+@keyframes bob {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+    50% {
+        transform: translateY(-15px) rotate(2deg);
+    }
+}
